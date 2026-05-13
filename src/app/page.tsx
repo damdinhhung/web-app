@@ -3,6 +3,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight } from 'lucide-react';
 
+export const revalidate = 0;
+
 async function getTop5(distanceType: string, gender: string) {
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -122,23 +124,15 @@ export default async function HomePage() {
           </Link>
           <div className="flex items-center gap-8">
             <Link href="/" className="text-white text-sm font-semibold uppercase tracking-wider hover:text-[#ED1B2D] transition-colors border-b-2 border-[#ED1B2D] pb-1">BXH</Link>
-            <Link href="#" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">VĐV</Link>
-            <Link href="#" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">Giải đấu</Link>
+            <Link href="/athletes" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">VĐV</Link>
+            <Link href="/races" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">Giải đấu</Link>
           </div>
         </div>
       </nav>
 
       {/* ===== BANNER AD ===== */}
       <div className="bg-[#111] py-3 flex justify-center">
-        <a href="https://besttriathlon.vn" target="_blank" rel="noopener noreferrer">
-          <img
-            src="https://besttriathlon.vn/wp-content/uploads/banner_728x90.png"
-            alt="Best Triathlon Vietnam Banner"
-            width={728}
-            height={90}
-            className="max-w-full h-auto"
-          />
-        </a>
+
       </div>
 
       {/* ===== HERO ===== */}

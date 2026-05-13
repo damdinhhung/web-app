@@ -1,0 +1,76 @@
+◇ injected env (3) from .env.local // tip: ⌘ enable debugging { debug: true }
+- [2026-05-12T04:17:25.339Z] ========================================
+- [2026-05-12T04:17:25.344Z] Starting multi-year sync...
+- [2026-05-12T04:17:25.344Z] 
+>>> Starting sync for 2026 <<<
+- [2026-05-12T04:17:25.344Z] PASS 1: Fetching athlete list for 2026...
+- [2026-05-12T04:19:41.140Z] PASS 1 DONE for 2026: 707 athletes found, 657 upserted.
+- [2026-05-12T04:19:41.143Z] PASS 2: Deep Sync detailed results for 2026...
+- [2026-05-12T04:19:42.358Z] PASS 2: Deep Sync detailed results for 2026... (Total athletes to check: 3066)
+- [2026-05-12T04:22:09.188Z]   ... 2026: 50/3066 athletes processed, 28 results so far.
+- [2026-05-12T04:24:36.797Z]   ... 2026: 100/3066 athletes processed, 45 results so far.
+- [2026-05-12T04:26:49.046Z]   ... 2026: 150/3066 athletes processed, 50 results so far.
+- [2026-05-12T04:29:40.564Z]   ... 2026: 200/3066 athletes processed, 68 results so far.
+- [2026-05-12T04:32:03.878Z]   ... 2026: 250/3066 athletes processed, 89 results so far.
+- [2026-05-12T04:34:20.759Z]   ... 2026: 300/3066 athletes processed, 99 results so far.
+- [2026-05-12T04:36:42.411Z]   ... 2026: 350/3066 athletes processed, 114 results so far.
+- [2026-05-12T04:39:02.300Z]   ... 2026: 400/3066 athletes processed, 129 results so far.
+- [2026-05-12T04:41:26.677Z]   ... 2026: 450/3066 athletes processed, 147 results so far.
+- [2026-05-12T04:43:45.909Z]   ... 2026: 500/3066 athletes processed, 162 results so far.
+- [2026-05-12T04:46:06.727Z]   ... 2026: 550/3066 athletes processed, 175 results so far.
+- [2026-05-12T04:48:22.437Z]   ... 2026: 600/3066 athletes processed, 184 results so far.
+- [2026-05-12T04:50:41.901Z]   ... 2026: 650/3066 athletes processed, 195 results so far.
+- [2026-05-12T04:55:39.021Z]   ... 2026: 700/3066 athletes processed, 208 results so far.
+- [2026-05-12T04:57:54.343Z]   ... 2026: 750/3066 athletes processed, 215 results so far.
+- [2026-05-12T05:00:10.771Z]   ... 2026: 800/3066 athletes processed, 226 results so far.
+- [2026-05-12T05:02:35.002Z]   ... 2026: 850/3066 athletes processed, 236 results so far.
+- [2026-05-12T05:06:24.373Z]   ... 2026: 900/3066 athletes processed, 245 results so far.
+- [2026-05-12T05:08:34.433Z]   ... 2026: 950/3066 athletes processed, 250 results so far.
+- [2026-05-12T05:10:55.387Z]   ... 2026: 1000/3066 athletes processed, 258 results so far.
+- [2026-05-12T05:13:13.323Z]   ... 2026: 1050/3066 athletes processed, 266 results so far.
+- [2026-05-12T05:15:25.976Z]   ... 2026: 1100/3066 athletes processed, 270 results so far.
+- [2026-05-12T05:18:43.301Z]   ... 2026: 1150/3066 athletes processed, 290 results so far.
+- [2026-05-12T05:21:07.280Z]   ... 2026: 1200/3066 athletes processed, 304 results so far.
+- [2026-05-12T05:23:35.348Z]   ... 2026: 1250/3066 athletes processed, 325 results so far.
+- [2026-05-12T05:25:52.583Z]   ... 2026: 1300/3066 athletes processed, 331 results so far.
+- [2026-05-12T05:28:14.362Z]   ... 2026: 1350/3066 athletes processed, 340 results so far.
+- [2026-05-12T05:30:37.759Z]   ... 2026: 1400/3066 athletes processed, 353 results so far.
+- [2026-05-12T05:34:47.628Z]   ... 2026: 1450/3066 athletes processed, 358 results so far.
+- [2026-05-12T05:37:00.868Z]   ... 2026: 1500/3066 athletes processed, 361 results so far.
+- [2026-05-12T05:39:14.764Z]   ... 2026: 1550/3066 athletes processed, 367 results so far.
+- [2026-05-12T05:41:29.372Z]   ... 2026: 1600/3066 athletes processed, 372 results so far.
+- [2026-05-12T05:43:42.959Z]   ... 2026: 1650/3066 athletes processed, 376 results so far.
+- [2026-05-12T05:45:56.878Z]   ... 2026: 1700/3066 athletes processed, 379 results so far.
+- [2026-05-12T05:48:09.615Z]   ... 2026: 1750/3066 athletes processed, 382 results so far.
+- [2026-05-12T05:50:23.403Z]   ... 2026: 1800/3066 athletes processed, 387 results so far.
+- [2026-05-12T05:52:39.649Z]   ... 2026: 1850/3066 athletes processed, 391 results so far.
+- [2026-05-12T05:54:50.824Z]   ... 2026: 1900/3066 athletes processed, 393 results so far.
+- [2026-05-12T05:57:05.244Z]   ... 2026: 1950/3066 athletes processed, 396 results so far.
+- [2026-05-12T05:59:27.000Z]   ... 2026: 2000/3066 athletes processed, 401 results so far.
+- [2026-05-12T06:01:42.221Z]   ... 2026: 2050/3066 athletes processed, 406 results so far.
+- [2026-05-12T06:03:15.549Z]   ERROR syncing Ðoàn Lê Minh for 2026: fetch failed
+- [2026-05-12T06:05:08.604Z]   ... 2026: 2100/3066 athletes processed, 409 results so far.
+- [2026-05-12T06:07:24.573Z]   ... 2026: 2150/3066 athletes processed, 412 results so far.
+- [2026-05-12T06:09:41.297Z]   ... 2026: 2200/3066 athletes processed, 424 results so far.
+- [2026-05-12T06:12:16.120Z]   ... 2026: 2250/3066 athletes processed, 452 results so far.
+- [2026-05-12T06:15:33.633Z]   ... 2026: 2300/3066 athletes processed, 489 results so far.
+- [2026-05-12T06:19:14.631Z]   ... 2026: 2350/3066 athletes processed, 530 results so far.
+- [2026-05-12T06:21:53.602Z]   ... 2026: 2400/3066 athletes processed, 563 results so far.
+- [2026-05-12T06:24:30.426Z]   ... 2026: 2450/3066 athletes processed, 596 results so far.
+- [2026-05-12T06:26:56.527Z]   ... 2026: 2500/3066 athletes processed, 618 results so far.
+- [2026-05-12T06:29:20.915Z]   ... 2026: 2550/3066 athletes processed, 631 results so far.
+- [2026-05-12T06:31:42.194Z]   ... 2026: 2600/3066 athletes processed, 645 results so far.
+- [2026-05-12T06:34:01.243Z]   ... 2026: 2650/3066 athletes processed, 659 results so far.
+- [2026-05-12T06:36:55.728Z]   ... 2026: 2700/3066 athletes processed, 674 results so far.
+- [2026-05-12T06:39:18.859Z]   ... 2026: 2750/3066 athletes processed, 696 results so far.
+- [2026-05-12T06:41:36.306Z]   ... 2026: 2800/3066 athletes processed, 706 results so far.
+- [2026-05-12T06:43:53.127Z]   ... 2026: 2850/3066 athletes processed, 711 results so far.
+- [2026-05-12T06:46:07.646Z]   ... 2026: 2900/3066 athletes processed, 716 results so far.
+- [2026-05-12T06:48:49.178Z]   ... 2026: 2950/3066 athletes processed, 717 results so far.
+- [2026-05-12T06:51:26.265Z]   ... 2026: 3000/3066 athletes processed, 720 results so far.
+- [2026-05-12T06:53:37.982Z]   ... 2026: 3050/3066 athletes processed, 722 results so far.
+- [2026-05-12T06:54:21.668Z] PASS 2 DONE for 2026: 3065 athletes processed, 725 results inserted, 1 errors.
+- [2026-05-12T06:54:21.671Z] ✅ Year 2026 COMPLETED.
+- [2026-05-12T06:54:21.671Z] Waiting 5 seconds before next year...
+- [2026-05-12T06:54:26.673Z] ========================================
+- [2026-05-12T06:54:26.675Z] 🎉 ALL YEARS SYNC COMPLETED!

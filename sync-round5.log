@@ -1,0 +1,14 @@
+◇ injected env (3) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+- [2026-05-11T03:05:46.999Z] ========================================
+- [2026-05-11T03:05:47.002Z] Starting multi-year sync...
+- [2026-05-11T03:05:47.002Z] 
+>>> Starting sync for 2026 <<<
+- [2026-05-11T03:05:47.002Z] PASS 1: Fetching athlete list for 2026...
+- [2026-05-11T03:06:52.692Z] PASS 1 DONE for 2026: 402 athletes found, 352 upserted.
+- [2026-05-11T03:06:52.695Z] PASS 2: Deep Sync detailed results for 2026...
+- [2026-05-11T03:06:54.146Z] PASS 2: Deep Sync detailed results for 2026... (Total athletes to check: 3010)
+- [2026-05-11T03:08:44.347Z]   ERROR syncing Huyền Phạm for 2026: athletes is not defined
+- [2026-05-11T03:10:29.953Z]   ERROR syncing Anh Nguyen Tran Phuong for 2026: athletes is not defined
+- [2026-05-11T03:12:21.186Z]   ERROR syncing Phạm Thị Sợi for 2026: athletes is not defined
+- [2026-05-11T03:14:14.285Z]   ERROR syncing Hung Hai for 2026: athletes is not defined
+- [2026-05-11T03:16:03.963Z]   ERROR syncing QUỐC HƯNG NGUYỄN HỮU for 2026: athletes is not defined

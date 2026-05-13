@@ -1,0 +1,15 @@
+◇ injected env (3) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+- [2026-05-11T01:22:58.826Z] ========================================
+- [2026-05-11T01:22:58.827Z] Starting multi-year sync...
+- [2026-05-11T01:22:58.828Z] 
+>>> Starting sync for 2025 <<<
+- [2026-05-11T01:22:58.828Z] PASS 1: Fetching athlete list for 2025...
+- [2026-05-11T01:26:27.729Z] PASS 1 DONE for 2025: 1088 athletes found, 1038 upserted.
+- [2026-05-11T01:26:27.738Z] PASS 2: Deep Sync detailed results for 2025...
+- [2026-05-11T01:28:37.388Z]   ... 2025: 50/1000 athletes processed, 66 results so far.
+- [2026-05-11T01:30:50.620Z]   ... 2025: 100/1000 athletes processed, 132 results so far.
+- [2026-05-11T01:32:52.588Z]   ... 2025: 150/1000 athletes processed, 192 results so far.
+- [2026-05-11T01:34:58.893Z]   ... 2025: 200/1000 athletes processed, 254 results so far.
+- [2026-05-11T01:37:02.706Z]   ... 2025: 250/1000 athletes processed, 313 results so far.
+- [2026-05-11T01:39:12.852Z]   ... 2025: 300/1000 athletes processed, 368 results so far.
+- [2026-05-11T01:41:20.756Z]   ... 2025: 350/1000 athletes processed, 421 results so far.

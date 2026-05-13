@@ -9,8 +9,9 @@ const supabase = createClient(
 );
 
 const COUNTRY = 'Vietnam';
-// Quét toàn diện tất cả các năm
-const YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016];
+// Quét toàn diện tất cả các năm từ 2026 lùi về 2013
+// Tiếp tục quét các năm còn lại sau khi đã xong 2026 và 2025
+const YEARS = [2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013];
 
 const LOG_FILE = path.join(__dirname, '../../..', 'SYNC_STATUS.md');
 
@@ -22,7 +23,7 @@ function log(msg) {
 }
 
 function classifyDistance(raceName) {
-  if (raceName.toLowerCase().includes('marathon') || raceName.toLowerCase().includes('runs') || raceName.includes('5150')) return 'other';
+  if (raceName.toLowerCase().includes('marathon') || raceName.toLowerCase().includes('runs') || raceName.includes('5150') || raceName.toLowerCase().includes('sprint')) return 'other';
   if (raceName.includes('70.3')) return '70.3';
   return '140.6';
 }
@@ -41,7 +42,10 @@ async function syncAthletesForYear(year) {
   do {
     const url = `https://labs-v2.competitor.com/api/ranks?seasonsname=${year}%20Overall&country=${COUNTRY}&agegroup=All&page=${currentPage}&pageSize=${pageSize}`;
     try {
-      const response = await fetch(url);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 30000);
+      const response = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeoutId);
       const result = await response.json();
       const athletesData = result.resultsJson?.data || [];
       totalCount = result.resultsJson?.totalCount || 0;
@@ -70,21 +74,47 @@ async function syncAthletesForYear(year) {
 async function syncDetailedResultsForYear(year) {
   log(`PASS 2: Deep Sync detailed results for ${year}...`);
 
-  // Lấy danh sách VĐV có ContactId
-  const { data: athletes } = await supabase
-    .from('athletes')
-    .select('id, full_name, ironman_contact_id')
-    .not('ironman_contact_id', 'is', null);
+  // Lấy danh sách VĐV có ContactId (vượt qua giới hạn 1000 row của Supabase bằng phân trang)
+  let allAthletes = [];
+  let from = 0;
+  let to = 999;
+  let hasMore = true;
+  
+  while (hasMore) {
+    const { data: athletesChunk, error } = await supabase
+      .from('athletes')
+      .select('id, full_name, ironman_contact_id')
+      .not('ironman_contact_id', 'is', null)
+      .range(from, to);
+      
+    if (error) {
+      console.error('Error fetching athletes:', error);
+      break;
+    }
+    
+    if (athletesChunk && athletesChunk.length > 0) {
+      allAthletes = allAthletes.concat(athletesChunk);
+      from += 1000;
+      to += 1000;
+    } else {
+      hasMore = false;
+    }
+  }
+
+  log(`PASS 2: Deep Sync detailed results for ${year}... (Total athletes to check: ${allAthletes.length})`);
 
   let processed = 0;
   let errors = 0;
   let resultsInserted = 0;
 
-  for (const athlete of athletes) {
+  for (const athlete of allAthletes) {
     const url = `https://labs-v2.competitor.com/api/seasonpoints?season=${year}%20Overall&contact=${athlete.ironman_contact_id}`;
 
     try {
-      const response = await fetch(url);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 30000);
+      const response = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeoutId);
       const result = await response.json();
       const seasonPoints = result.resultsJson?.value || [];
 
@@ -118,6 +148,12 @@ async function syncDetailedResultsForYear(year) {
           const sourceId = res.wtc_seasonpointid || res.wtc_resultid;
           if (!sourceId) continue;
 
+          // Xóa kết quả cũ nếu có (bản ghi từ file JSON cũ ko có source_rank_id)
+          await supabase.from('results').delete()
+            .eq('athlete_id', athlete.id)
+            .eq('race_id', raceId)
+            .is('source_rank_id', null);
+
           const { error: resError } = await supabase.from('results').upsert({
             athlete_id: athlete.id,
             race_id: raceId,
@@ -142,11 +178,11 @@ async function syncDetailedResultsForYear(year) {
         }
       }
       processed++;
-      if (processed % 50 === 0) {
-        log(`  ... ${year}: ${processed}/${athletes.length} athletes processed, ${resultsInserted} results so far.`);
+      if (processed % 10 === 0) {
+        log(`  ... ${year}: ${processed}/${allAthletes.length} athletes processed, ${resultsInserted} results so far.`);
       }
-      // Throttle: nghỉ 1-2 giây ngẫu nhiên để tránh bị chặn
-      await delay(1000 + Math.random() * 1000);
+      // Throttle: nghỉ 2-3 giây ngẫu nhiên để tránh bị chặn hoàn toàn khi quét diện rộng
+      await delay(2000 + Math.random() * 2000);
     } catch (err) {
       errors++;
       if (errors <= 5) {
@@ -171,9 +207,7 @@ async function run() {
     const totalAthletes = await syncAthletesForYear(year);
 
     if (totalAthletes === 0) {
-      log(`⚠️ No athletes found for ${year}. Skipping deep sync.`);
-      fs.appendFileSync(LOG_FILE, `Năm ${year}: ⚠️ SKIP (0 athletes)\n`);
-      continue;
+      log(`⚠️ No NEW athletes found in Rank API for ${year}. Still proceeding with Deep Sync for existing DB athletes...`);
     }
 
     await syncDetailedResultsForYear(year);

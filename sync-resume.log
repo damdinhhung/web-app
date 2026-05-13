@@ -1,0 +1,19 @@
+◇ injected env (3) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+- [2026-05-12T15:40:16.351Z] ========================================
+- [2026-05-12T15:40:16.357Z] Starting multi-year sync...
+- [2026-05-12T15:40:16.357Z] 
+>>> Starting sync for 2024 <<<
+- [2026-05-12T15:40:16.357Z] PASS 1: Fetching athlete list for 2024...
+- [2026-05-12T15:42:41.429Z] PASS 1 DONE for 2024: 787 athletes found, 737 upserted.
+- [2026-05-12T15:42:41.432Z] PASS 2: Deep Sync detailed results for 2024...
+- [2026-05-12T15:42:42.661Z] PASS 2: Deep Sync detailed results for 2024... (Total athletes to check: 3066)
+- [2026-05-12T15:43:21.664Z]   ... 2024: 10/3066 athletes processed, 6 results so far.
+- [2026-05-12T15:44:01.472Z]   ... 2024: 20/3066 athletes processed, 10 results so far.
+- [2026-05-12T15:44:45.778Z]   ... 2024: 30/3066 athletes processed, 12 results so far.
+- [2026-05-12T15:45:19.561Z]   ... 2024: 40/3066 athletes processed, 16 results so far.
+- [2026-05-12T15:45:51.498Z]   ... 2024: 50/3066 athletes processed, 18 results so far.
+- [2026-05-12T15:46:26.357Z]   ... 2024: 60/3066 athletes processed, 20 results so far.
+- [2026-05-12T15:47:04.935Z]   ... 2024: 70/3066 athletes processed, 29 results so far.
+- [2026-05-12T15:47:44.972Z]   ... 2024: 80/3066 athletes processed, 33 results so far.
+- [2026-05-12T15:48:29.189Z]   ... 2024: 90/3066 athletes processed, 37 results so far.
+- [2026-05-12T15:49:05.339Z]   ... 2024: 100/3066 athletes processed, 40 results so far.

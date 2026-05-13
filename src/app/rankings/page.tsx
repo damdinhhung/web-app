@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import Link from 'next/link';
+import { Metadata } from 'next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const PAGE_SIZE = 25;
@@ -26,6 +27,22 @@ async function getRankings(distanceType: string, gender: string, page: number, q
   return { data: data || [], total: count || 0 };
 }
 
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ type?: string; gender?: string }> }): Promise<Metadata> {
+  const params = await searchParams;
+  const type = params.type || 'full_ironman';
+  const gender = params.gender || 'M';
+  const title = TITLES[type]?.[gender] || 'Bảng xếp hạng Triathlon';
+
+  return {
+    title: `Bảng xếp hạng ${title}`,
+    description: `Danh sách các vận động viên dẫn đầu bảng xếp hạng ${title} tại Việt Nam. Cập nhật mới nhất từ BestTriathlon.vn.`,
+    openGraph: {
+      title: `Bảng xếp hạng ${title} | BestTriathlon.vn`,
+      description: `Xem những VĐV nhanh nhất Việt Nam cự ly ${title}.`,
+    }
+  };
+}
+
 export default async function RankingsPage({ searchParams }: { searchParams: Promise<{ type?: string; gender?: string; page?: string; q?: string }> }) {
   const params = await searchParams;
   const type = params.type || 'full_ironman';
@@ -47,18 +64,13 @@ export default async function RankingsPage({ searchParams }: { searchParams: Pro
           </Link>
           <div className="flex items-center gap-8">
             <Link href="/" className="text-white text-sm font-semibold uppercase tracking-wider hover:text-[#ED1B2D] transition-colors border-b-2 border-[#ED1B2D] pb-1">BXH</Link>
-            <Link href="#" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">VĐV</Link>
-            <Link href="#" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">Giải đấu</Link>
+            <Link href="/athletes" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">VĐV</Link>
+            <Link href="/races" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">Giải đấu</Link>
           </div>
         </div>
       </nav>
 
-      {/* Banner */}
-      <div className="bg-[#111] py-3 flex justify-center">
-        <a href="https://besttriathlon.vn" target="_blank" rel="noopener noreferrer">
-          <img src="https://besttriathlon.vn/wp-content/uploads/banner_728x90.png" alt="Banner" width={728} height={90} className="max-w-full h-auto" />
-        </a>
-      </div>
+
 
       {/* Header */}
       <div className="bg-[#1a1a1a] py-8">

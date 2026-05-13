@@ -1,0 +1,198 @@
+◇ injected env (3) from .env.local // tip: ⌘ suppress logs { quiet: true }
+- [2026-05-10T14:36:42.620Z] ========================================
+- [2026-05-10T14:36:42.625Z] Starting multi-year sync...
+- [2026-05-10T14:36:42.625Z] 
+>>> Starting sync for 2026 <<<
+- [2026-05-10T14:36:42.625Z] PASS 1: Fetching athlete list for 2026...
+- [2026-05-10T14:36:44.145Z] PASS 1 DONE for 2026: 13 athletes found, 0 upserted.
+- [2026-05-10T14:36:44.148Z] PASS 2: Deep Sync detailed results for 2026...
+- [2026-05-10T14:38:29.877Z]   ... 2026: 50/1000 athletes processed, 2 results so far.
+- [2026-05-10T14:40:17.173Z]   ... 2026: 100/1000 athletes processed, 3 results so far.
+- [2026-05-10T14:42:02.732Z]   ... 2026: 150/1000 athletes processed, 3 results so far.
+- [2026-05-10T14:43:50.000Z]   ... 2026: 200/1000 athletes processed, 3 results so far.
+- [2026-05-10T14:45:33.305Z]   ... 2026: 250/1000 athletes processed, 4 results so far.
+- [2026-05-10T14:47:16.179Z]   ... 2026: 300/1000 athletes processed, 4 results so far.
+- [2026-05-10T14:49:04.780Z]   ... 2026: 350/1000 athletes processed, 4 results so far.
+- [2026-05-10T14:50:50.835Z]   ... 2026: 400/1000 athletes processed, 4 results so far.
+- [2026-05-10T14:52:39.595Z]   ... 2026: 450/1000 athletes processed, 4 results so far.
+- [2026-05-10T14:54:27.625Z]   ... 2026: 500/1000 athletes processed, 4 results so far.
+- [2026-05-10T14:56:17.807Z]   ... 2026: 550/1000 athletes processed, 5 results so far.
+- [2026-05-10T14:58:05.500Z]   ... 2026: 600/1000 athletes processed, 5 results so far.
+- [2026-05-10T14:59:58.435Z]   ... 2026: 650/1000 athletes processed, 5 results so far.
+- [2026-05-10T15:01:44.159Z]   ... 2026: 700/1000 athletes processed, 5 results so far.
+- [2026-05-10T15:03:36.360Z]   ... 2026: 750/1000 athletes processed, 6 results so far.
+- [2026-05-10T15:05:21.779Z]   ... 2026: 800/1000 athletes processed, 6 results so far.
+- [2026-05-10T15:07:07.225Z]   ... 2026: 850/1000 athletes processed, 6 results so far.
+- [2026-05-10T15:08:50.765Z]   ... 2026: 900/1000 athletes processed, 6 results so far.
+- [2026-05-10T15:10:48.623Z]   ... 2026: 950/1000 athletes processed, 6 results so far.
+- [2026-05-10T15:12:39.726Z]   ... 2026: 1000/1000 athletes processed, 6 results so far.
+- [2026-05-10T15:12:41.589Z] PASS 2 DONE for 2026: 1000 athletes processed, 6 results inserted, 0 errors.
+- [2026-05-10T15:12:41.591Z] ✅ Year 2026 COMPLETED.
+- [2026-05-10T15:12:41.591Z] Waiting 5 seconds before next year...
+- [2026-05-10T15:12:46.594Z] 
+>>> Starting sync for 2025 <<<
+- [2026-05-10T15:12:46.594Z] PASS 1: Fetching athlete list for 2025...
+- [2026-05-10T15:15:59.318Z] PASS 1 DONE for 2025: 1088 athletes found, 1038 upserted.
+- [2026-05-10T15:15:59.322Z] PASS 2: Deep Sync detailed results for 2025...
+- [2026-05-10T15:18:11.928Z]   ... 2025: 50/1000 athletes processed, 71 results so far.
+- [2026-05-10T15:20:22.964Z]   ... 2025: 100/1000 athletes processed, 130 results so far.
+- [2026-05-10T15:22:32.190Z]   ... 2025: 150/1000 athletes processed, 193 results so far.
+- [2026-05-10T15:24:45.333Z]   ... 2025: 200/1000 athletes processed, 253 results so far.
+- [2026-05-10T15:26:55.398Z]   ... 2025: 250/1000 athletes processed, 315 results so far.
+- [2026-05-10T15:28:59.649Z]   ... 2025: 300/1000 athletes processed, 367 results so far.
+- [2026-05-10T15:31:04.609Z]   ... 2025: 350/1000 athletes processed, 421 results so far.
+- [2026-05-10T15:33:13.729Z]   ... 2025: 400/1000 athletes processed, 475 results so far.
+- [2026-05-10T15:35:22.689Z]   ... 2025: 450/1000 athletes processed, 526 results so far.
+- [2026-05-10T15:37:32.699Z]   ... 2025: 500/1000 athletes processed, 584 results so far.
+- [2026-05-10T15:39:42.236Z]   ... 2025: 550/1000 athletes processed, 641 results so far.
+- [2026-05-10T15:41:51.076Z]   ... 2025: 600/1000 athletes processed, 692 results so far.
+- [2026-05-10T15:43:58.403Z]   ... 2025: 650/1000 athletes processed, 742 results so far.
+- [2026-05-10T15:46:04.181Z]   ... 2025: 700/1000 athletes processed, 793 results so far.
+- [2026-05-10T15:48:16.327Z]   ... 2025: 750/1000 athletes processed, 846 results so far.
+- [2026-05-10T15:50:22.962Z]   ... 2025: 800/1000 athletes processed, 897 results so far.
+- [2026-05-10T15:52:28.407Z]   ... 2025: 850/1000 athletes processed, 948 results so far.
+- [2026-05-10T15:54:25.075Z]   ... 2025: 900/1000 athletes processed, 999 results so far.
+- [2026-05-10T15:56:35.321Z]   ... 2025: 950/1000 athletes processed, 1050 results so far.
+- [2026-05-10T15:58:49.872Z]   ... 2025: 1000/1000 athletes processed, 1100 results so far.
+- [2026-05-10T15:58:51.440Z] PASS 2 DONE for 2025: 1000 athletes processed, 1100 results inserted, 0 errors.
+- [2026-05-10T15:58:51.443Z] ✅ Year 2025 COMPLETED.
+- [2026-05-10T15:58:51.443Z] Waiting 5 seconds before next year...
+- [2026-05-10T15:58:56.445Z] 
+>>> Starting sync for 2024 <<<
+- [2026-05-10T15:58:56.445Z] PASS 1: Fetching athlete list for 2024...
+- [2026-05-10T16:01:13.220Z] PASS 1 DONE for 2024: 787 athletes found, 737 upserted.
+- [2026-05-10T16:01:13.223Z] PASS 2: Deep Sync detailed results for 2024...
+- [2026-05-10T16:03:07.996Z]   ... 2024: 50/1000 athletes processed, 20 results so far.
+- [2026-05-10T16:05:04.535Z]   ... 2024: 100/1000 athletes processed, 40 results so far.
+- [2026-05-10T16:06:56.784Z]   ... 2024: 150/1000 athletes processed, 56 results so far.
+- [2026-05-10T16:08:49.904Z]   ... 2024: 200/1000 athletes processed, 71 results so far.
+- [2026-05-10T16:10:51.145Z]   ... 2024: 250/1000 athletes processed, 94 results so far.
+- [2026-05-10T16:12:43.946Z]   ... 2024: 300/1000 athletes processed, 105 results so far.
+- [2026-05-10T16:14:42.275Z]   ... 2024: 350/1000 athletes processed, 119 results so far.
+- [2026-05-10T16:16:39.969Z]   ... 2024: 400/1000 athletes processed, 137 results so far.
+- [2026-05-10T16:18:40.745Z]   ... 2024: 450/1000 athletes processed, 160 results so far.
+- [2026-05-10T16:20:50.547Z]   ... 2024: 500/1000 athletes processed, 176 results so far.
+- [2026-05-10T16:22:47.902Z]   ... 2024: 550/1000 athletes processed, 193 results so far.
+- [2026-05-10T16:24:46.144Z]   ... 2024: 600/1000 athletes processed, 200 results so far.
+- [2026-05-10T16:26:41.597Z]   ... 2024: 650/1000 athletes processed, 212 results so far.
+- [2026-05-10T16:28:38.852Z]   ... 2024: 700/1000 athletes processed, 227 results so far.
+- [2026-05-10T16:30:42.292Z]   ... 2024: 750/1000 athletes processed, 240 results so far.
+- [2026-05-10T16:32:34.301Z]   ... 2024: 800/1000 athletes processed, 249 results so far.
+- [2026-05-10T16:34:22.742Z]   ... 2024: 850/1000 athletes processed, 256 results so far.
+- [2026-05-10T16:36:15.250Z]   ... 2024: 900/1000 athletes processed, 263 results so far.
+- [2026-05-10T16:38:19.537Z]   ... 2024: 950/1000 athletes processed, 277 results so far.
+- [2026-05-10T16:40:30.543Z]   ... 2024: 1000/1000 athletes processed, 313 results so far.
+- [2026-05-10T16:40:32.293Z] PASS 2 DONE for 2024: 1000 athletes processed, 313 results inserted, 0 errors.
+- [2026-05-10T16:40:32.296Z] ✅ Year 2024 COMPLETED.
+- [2026-05-10T16:40:32.296Z] Waiting 5 seconds before next year...
+- [2026-05-10T16:40:37.297Z] 
+>>> Starting sync for 2023 <<<
+- [2026-05-10T16:40:37.297Z] PASS 1: Fetching athlete list for 2023...
+- [2026-05-10T16:42:59.252Z] PASS 1 DONE for 2023: 805 athletes found, 755 upserted.
+- [2026-05-10T16:42:59.254Z] PASS 2: Deep Sync detailed results for 2023...
+- [2026-05-10T16:44:54.412Z]   ... 2023: 50/1000 athletes processed, 25 results so far.
+- [2026-05-10T16:46:44.690Z]   ... 2023: 100/1000 athletes processed, 42 results so far.
+- [2026-05-10T16:48:39.935Z]   ... 2023: 150/1000 athletes processed, 53 results so far.
+- [2026-05-10T16:50:35.231Z]   ... 2023: 200/1000 athletes processed, 69 results so far.
+- [2026-05-10T16:52:30.843Z]   ... 2023: 250/1000 athletes processed, 92 results so far.
+- [2026-05-10T16:54:26.963Z]   ... 2023: 300/1000 athletes processed, 111 results so far.
+- [2026-05-10T16:56:21.987Z]   ... 2023: 350/1000 athletes processed, 127 results so far.
+- [2026-05-10T16:58:16.187Z]   ... 2023: 400/1000 athletes processed, 139 results so far.
+- [2026-05-10T17:00:06.186Z]   ... 2023: 450/1000 athletes processed, 156 results so far.
+- [2026-05-10T17:02:01.161Z]   ... 2023: 500/1000 athletes processed, 168 results so far.
+- [2026-05-10T17:03:52.826Z]   ... 2023: 550/1000 athletes processed, 181 results so far.
+- [2026-05-10T17:05:41.730Z]   ... 2023: 600/1000 athletes processed, 195 results so far.
+- [2026-05-10T17:07:39.623Z]   ... 2023: 650/1000 athletes processed, 209 results so far.
+- [2026-05-10T17:09:27.875Z]   ... 2023: 700/1000 athletes processed, 216 results so far.
+- [2026-05-10T17:11:16.585Z]   ... 2023: 750/1000 athletes processed, 227 results so far.
+- [2026-05-10T17:13:10.748Z]   ... 2023: 800/1000 athletes processed, 234 results so far.
+- [2026-05-10T17:14:59.482Z]   ... 2023: 850/1000 athletes processed, 237 results so far.
+- [2026-05-10T17:16:45.238Z]   ... 2023: 900/1000 athletes processed, 240 results so far.
+- [2026-05-10T17:18:32.234Z]   ... 2023: 950/1000 athletes processed, 245 results so far.
+- [2026-05-10T17:20:48.118Z]   ... 2023: 1000/1000 athletes processed, 271 results so far.
+- [2026-05-10T17:20:49.767Z] PASS 2 DONE for 2023: 1000 athletes processed, 271 results inserted, 0 errors.
+- [2026-05-10T17:20:49.769Z] ✅ Year 2023 COMPLETED.
+- [2026-05-10T17:20:49.770Z] Waiting 5 seconds before next year...
+- [2026-05-10T17:20:54.772Z] 
+>>> Starting sync for 2022 <<<
+- [2026-05-10T17:20:54.774Z] PASS 1: Fetching athlete list for 2022...
+- [2026-05-10T17:22:23.757Z] PASS 1 DONE for 2022: 526 athletes found, 476 upserted.
+- [2026-05-10T17:22:23.760Z] PASS 2: Deep Sync detailed results for 2022...
+- [2026-05-10T17:24:17.013Z]   ... 2022: 50/1000 athletes processed, 19 results so far.
+- [2026-05-10T17:26:12.075Z]   ... 2022: 100/1000 athletes processed, 27 results so far.
+- [2026-05-10T17:28:57.656Z]   ... 2022: 150/1000 athletes processed, 27 results so far.
+- [2026-05-10T17:30:53.902Z]   ... 2022: 200/1000 athletes processed, 36 results so far.
+- [2026-05-10T17:32:51.673Z]   ... 2022: 250/1000 athletes processed, 52 results so far.
+- [2026-05-10T17:34:41.037Z]   ... 2022: 300/1000 athletes processed, 59 results so far.
+- [2026-05-10T17:36:33.675Z]   ... 2022: 350/1000 athletes processed, 69 results so far.
+- [2026-05-10T17:38:21.811Z]   ... 2022: 400/1000 athletes processed, 73 results so far.
+- [2026-05-10T17:40:12.435Z]   ... 2022: 450/1000 athletes processed, 84 results so far.
+- [2026-05-10T17:41:56.326Z]   ... 2022: 500/1000 athletes processed, 89 results so far.
+- [2026-05-10T17:43:45.292Z]   ... 2022: 550/1000 athletes processed, 93 results so far.
+- [2026-05-10T17:45:34.450Z]   ... 2022: 600/1000 athletes processed, 98 results so far.
+- [2026-05-10T17:47:26.920Z]   ... 2022: 650/1000 athletes processed, 106 results so far.
+- [2026-05-10T17:49:16.508Z]   ... 2022: 700/1000 athletes processed, 109 results so far.
+- [2026-05-10T17:51:09.707Z]   ... 2022: 750/1000 athletes processed, 113 results so far.
+- [2026-05-10T17:52:55.174Z]   ... 2022: 800/1000 athletes processed, 114 results so far.
+- [2026-05-10T17:54:45.650Z]   ... 2022: 850/1000 athletes processed, 115 results so far.
+- [2026-05-10T17:56:33.786Z]   ... 2022: 900/1000 athletes processed, 116 results so far.
+- [2026-05-10T17:58:15.268Z]   ERROR syncing TAM NGUYEN MINH for 2022: Unexpected token '<', "<!DOCTYPE "... is not valid JSON
+- [2026-05-10T17:58:24.483Z]   ... 2022: 950/1000 athletes processed, 120 results so far.
+- [2026-05-10T18:00:21.413Z] PASS 2 DONE for 2022: 999 athletes processed, 136 results inserted, 1 errors.
+- [2026-05-10T18:00:21.415Z] ✅ Year 2022 COMPLETED.
+- [2026-05-10T18:00:21.415Z] Waiting 5 seconds before next year...
+- [2026-05-10T18:00:26.417Z] 
+>>> Starting sync for 2021 <<<
+- [2026-05-10T18:00:26.419Z] PASS 1: Fetching athlete list for 2021...
+- [2026-05-10T18:00:27.919Z] PASS 1 DONE for 2021: 4 athletes found, 0 upserted.
+- [2026-05-10T18:00:27.921Z] PASS 2: Deep Sync detailed results for 2021...
+- [2026-05-10T18:02:15.146Z]   ... 2021: 50/1000 athletes processed, 2 results so far.
+- [2026-05-10T18:04:02.949Z]   ... 2021: 100/1000 athletes processed, 2 results so far.
+- [2026-05-10T18:05:50.533Z]   ... 2021: 150/1000 athletes processed, 2 results so far.
+- [2026-05-10T18:07:31.806Z]   ... 2021: 200/1000 athletes processed, 2 results so far.
+- [2026-05-10T18:09:19.423Z]   ... 2021: 250/1000 athletes processed, 2 results so far.
+- [2026-05-10T18:11:05.507Z]   ... 2021: 300/1000 athletes processed, 2 results so far.
+- [2026-05-10T18:12:55.179Z]   ... 2021: 350/1000 athletes processed, 5 results so far.
+- [2026-05-10T18:14:40.954Z]   ... 2021: 400/1000 athletes processed, 5 results so far.
+- [2026-05-10T18:16:30.111Z]   ... 2021: 450/1000 athletes processed, 5 results so far.
+- [2026-05-10T18:18:16.610Z]   ... 2021: 500/1000 athletes processed, 5 results so far.
+- [2026-05-10T18:18:42.805Z]   ERROR syncing Hoang Le Cong for 2021: fetch failed
+- [2026-05-10T18:18:42.810Z]   ERROR syncing Ky DOI for 2021: fetch failed
+- [2026-05-10T18:18:42.811Z]   ERROR syncing Dinh Tien Dung for 2021: fetch failed
+- [2026-05-10T18:18:42.812Z]   ERROR syncing Linh Nguyen Ngoc for 2021: fetch failed
+- [2026-05-10T18:18:42.813Z]   ERROR syncing Vu Nguyen for 2021: fetch failed
+- [2026-05-10T18:18:43.097Z] PASS 2 DONE for 2021: 503 athletes processed, 5 results inserted, 497 errors.
+- [2026-05-10T18:18:43.097Z] ✅ Year 2021 COMPLETED.
+- [2026-05-10T18:18:43.097Z] Waiting 5 seconds before next year...
+- [2026-05-10T18:18:48.100Z] 
+>>> Starting sync for 2020 <<<
+- [2026-05-10T18:18:48.102Z] PASS 1: Fetching athlete list for 2020...
+- [2026-05-10T18:18:48.107Z] ERROR fetching page 1 for 2020: fetch failed
+- [2026-05-10T18:18:48.107Z] PASS 1 DONE for 2020: 0 athletes found, 0 upserted.
+- [2026-05-10T18:18:48.107Z] ⚠️ No athletes found for 2020. Skipping deep sync.
+- [2026-05-10T18:18:48.107Z] 
+>>> Starting sync for 2019 <<<
+- [2026-05-10T18:18:48.107Z] PASS 1: Fetching athlete list for 2019...
+- [2026-05-10T18:18:48.109Z] ERROR fetching page 1 for 2019: fetch failed
+- [2026-05-10T18:18:48.109Z] PASS 1 DONE for 2019: 0 athletes found, 0 upserted.
+- [2026-05-10T18:18:48.109Z] ⚠️ No athletes found for 2019. Skipping deep sync.
+- [2026-05-10T18:18:48.110Z] 
+>>> Starting sync for 2018 <<<
+- [2026-05-10T18:18:48.110Z] PASS 1: Fetching athlete list for 2018...
+- [2026-05-10T18:18:48.111Z] ERROR fetching page 1 for 2018: fetch failed
+- [2026-05-10T18:18:48.111Z] PASS 1 DONE for 2018: 0 athletes found, 0 upserted.
+- [2026-05-10T18:18:48.111Z] ⚠️ No athletes found for 2018. Skipping deep sync.
+- [2026-05-10T18:18:48.112Z] 
+>>> Starting sync for 2017 <<<
+- [2026-05-10T18:18:48.112Z] PASS 1: Fetching athlete list for 2017...
+- [2026-05-10T18:18:48.114Z] ERROR fetching page 1 for 2017: fetch failed
+- [2026-05-10T18:18:48.115Z] PASS 1 DONE for 2017: 0 athletes found, 0 upserted.
+- [2026-05-10T18:18:48.115Z] ⚠️ No athletes found for 2017. Skipping deep sync.
+- [2026-05-10T18:18:48.115Z] 
+>>> Starting sync for 2016 <<<
+- [2026-05-10T18:18:48.115Z] PASS 1: Fetching athlete list for 2016...
+- [2026-05-10T18:18:48.117Z] ERROR fetching page 1 for 2016: fetch failed
+- [2026-05-10T18:18:48.117Z] PASS 1 DONE for 2016: 0 athletes found, 0 upserted.
+- [2026-05-10T18:18:48.117Z] ⚠️ No athletes found for 2016. Skipping deep sync.
+- [2026-05-10T18:18:48.117Z] ========================================
+- [2026-05-10T18:18:48.117Z] 🎉 ALL YEARS SYNC COMPLETED!

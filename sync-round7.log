@@ -1,0 +1,11 @@
+◇ injected env (3) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+- [2026-05-12T04:05:49.434Z] ========================================
+- [2026-05-12T04:05:49.436Z] Starting multi-year sync...
+- [2026-05-12T04:05:49.436Z] 
+>>> Starting sync for 2024 <<<
+- [2026-05-12T04:05:49.436Z] PASS 1: Fetching athlete list for 2024...
+- [2026-05-12T04:08:21.429Z] PASS 1 DONE for 2024: 787 athletes found, 737 upserted.
+- [2026-05-12T04:08:21.435Z] PASS 2: Deep Sync detailed results for 2024...
+- [2026-05-12T04:08:22.554Z] PASS 2: Deep Sync detailed results for 2024... (Total athletes to check: 3010)
+- [2026-05-12T04:11:40.462Z]   ... 2024: 50/3010 athletes processed, 17 results so far.
+- [2026-05-12T04:15:09.948Z]   ... 2024: 100/3010 athletes processed, 41 results so far.

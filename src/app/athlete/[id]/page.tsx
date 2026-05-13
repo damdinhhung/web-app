@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import Link from 'next/link';
-import { ChevronLeft, User, Calendar } from 'lucide-react';
+import { Metadata } from 'next';
+import { ChevronLeft, User, Calendar, Award } from 'lucide-react';
 
 async function getAthleteProfile(athleteId: string) {
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
@@ -8,9 +9,31 @@ async function getAthleteProfile(athleteId: string) {
   if (!athlete) return { athlete: null, results: [] };
   const { data: results } = await supabase
     .from('results').select('*, races(race_name, race_year, distance_type, event_date)')
-    .eq('athlete_id', athleteId).not('time_in_seconds', 'is', null).gt('time_in_seconds', 0)
-    .order('time_in_seconds', { ascending: true });
-  return { athlete, results: (results || []).filter((r: any) => r.races?.distance_type !== 'other') };
+    .eq('athlete_id', athleteId).not('time_in_seconds', 'is', null).gt('time_in_seconds', 0);
+  
+  const filteredResults = (results || []).filter((r: any) => r.races?.distance_type !== 'other');
+  filteredResults.sort((a: any, b: any) => {
+    const yearA = a.races?.race_year || 0;
+    const yearB = b.races?.race_year || 0;
+    return yearB - yearA;
+  });
+  return { athlete, results: filteredResults };
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const { athlete } = await getAthleteProfile(id);
+  
+  if (!athlete) return { title: 'Vận động viên không tồn tại' };
+
+  return {
+    title: `${athlete.full_name}`,
+    description: `Xem hồ sơ thành tích và lịch sử thi đấu Triathlon của vận động viên ${athlete.full_name} tại BestTriathlon.vn.`,
+    openGraph: {
+      title: `${athlete.full_name} - Hồ sơ VĐV | BestTriathlon.vn`,
+      description: `Thành tích và lịch sử thi đấu của ${athlete.full_name}.`,
+    }
+  };
 }
 
 export default async function AthleteProfilePage({ params }: { params: Promise<{ id: string }> }) {
@@ -41,18 +64,13 @@ export default async function AthleteProfilePage({ params }: { params: Promise<{
           </Link>
           <div className="flex items-center gap-8">
             <Link href="/" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">BXH</Link>
-            <Link href="#" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">VĐV</Link>
-            <Link href="#" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">Giải đấu</Link>
+            <Link href="/athletes" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">VĐV</Link>
+            <Link href="/races" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">Giải đấu</Link>
           </div>
         </div>
       </nav>
 
-      {/* Banner */}
-      <div className="bg-[#111] py-3 flex justify-center">
-        <a href="https://besttriathlon.vn" target="_blank" rel="noopener noreferrer">
-          <img src="https://besttriathlon.vn/wp-content/uploads/banner_728x90.png" alt="Banner" width={728} height={90} className="max-w-full h-auto" />
-        </a>
-      </div>
+
 
       {/* Profile Header */}
       <div className="bg-[#1a1a1a] py-8">
@@ -120,6 +138,7 @@ export default async function AthleteProfilePage({ params }: { params: Promise<{
                 <th>T1</th>
                 <th>T2</th>
                 <th className="text-right">THỜI GIAN</th>
+                <th className="text-center" style={{ width: '60px' }}>CHỨNG NHẬN</th>
               </tr>
             </thead>
             <tbody>
@@ -145,6 +164,12 @@ export default async function AthleteProfilePage({ params }: { params: Promise<{
                     <td className="font-mono text-gray-400 text-sm">{res.t1_time || '-'}</td>
                     <td className="font-mono text-gray-400 text-sm">{res.t2_time || '-'}</td>
                     <td className="text-right font-black text-lg" style={{ fontFamily: 'var(--font-heading)' }}>{res.time_converted}</td>
+                    <td className="text-center">
+                      <Link href={`/certificate/${res.id}`} title="Xem chứng nhận"
+                        className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#1a1a1a] text-[#ED1B2D] hover:bg-[#ED1B2D] hover:text-white transition-all group">
+                        <Award size={16} />
+                      </Link>
+                    </td>
                   </tr>
                 ))
               )}

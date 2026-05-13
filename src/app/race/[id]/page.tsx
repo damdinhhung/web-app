@@ -53,7 +53,7 @@ export default async function RacePage({ params, searchParams }: { params: Promi
   const q = sParams.q || '';
   const page = parseInt(sParams.page || '1', 10);
 
-  const { race, data, total, totalMale, totalFemale } = await getRaceResults(id, page, q);
+  const { race, data, total, totalMale = 0, totalFemale = 0 } = await getRaceResults(id, page, q);
 
   if (!race) {
     return (
@@ -78,18 +78,13 @@ export default async function RacePage({ params, searchParams }: { params: Promi
           </Link>
           <div className="flex items-center gap-8">
             <Link href="/" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">BXH</Link>
-            <Link href="#" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">VĐV</Link>
-            <Link href="#" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">Giải đấu</Link>
+            <Link href="/athletes" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">VĐV</Link>
+            <Link href="/races" className="text-gray-300 text-sm font-semibold uppercase tracking-wider hover:text-white transition-colors">Giải đấu</Link>
           </div>
         </div>
       </nav>
 
-      {/* Banner */}
-      <div className="bg-[#111] py-3 flex justify-center">
-        <a href="https://besttriathlon.vn" target="_blank" rel="noopener noreferrer">
-          <img src="https://besttriathlon.vn/wp-content/uploads/banner_728x90.png" alt="Banner" width={728} height={90} className="max-w-full h-auto" />
-        </a>
-      </div>
+
 
       {/* Race Header */}
       <div className="bg-[#1a1a1a] py-8">
