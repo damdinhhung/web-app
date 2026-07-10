@@ -3,20 +3,25 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { ChevronLeft, User, Calendar, Award } from 'lucide-react';
 
+export const revalidate = 60; // Tự động làm mới cache mỗi 60s
+
 async function getAthleteProfile(athleteId: string) {
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
   const { data: athlete } = await supabase.from('athletes').select('*').eq('id', athleteId).single();
   if (!athlete) return { athlete: null, results: [] };
   const { data: results } = await supabase
     .from('results').select('*, races(race_name, race_year, distance_type, event_date)')
-    .eq('athlete_id', athleteId).not('time_in_seconds', 'is', null).gt('time_in_seconds', 0);
+    .eq('athlete_id', athleteId);
   
   const filteredResults = (results || []).filter((r: any) => r.races?.distance_type !== 'other');
+  
+  // Sắp xếp theo ngày giải đấu (mới nhất lên đầu)
   filteredResults.sort((a: any, b: any) => {
-    const yearA = a.races?.race_year || 0;
-    const yearB = b.races?.race_year || 0;
-    return yearB - yearA;
+    const dateA = new Date(a.races?.event_date || `${a.races?.race_year}-01-01`).getTime();
+    const dateB = new Date(b.races?.event_date || `${b.races?.race_year}-01-01`).getTime();
+    return dateB - dateA;
   });
+
   return { athlete, results: filteredResults };
 }
 
@@ -51,8 +56,16 @@ export default async function AthleteProfilePage({ params }: { params: Promise<{
     );
   }
 
-  const pb140 = results.find((r: any) => r.races?.distance_type === '140.6');
-  const pb703 = results.find((r: any) => r.races?.distance_type === '70.3');
+  // Tính PB (Chỉ lấy những kết quả FINISHER và thời gian > 0)
+  const finishers = results.filter((r: any) => r.status === 'FINISHER' && r.time_in_seconds > 0);
+  
+  const pb140 = finishers
+    .filter((r: any) => r.races?.distance_type === '140.6')
+    .sort((a: any, b: any) => Number(a.time_in_seconds) - Number(b.time_in_seconds))[0];
+
+  const pb703 = finishers
+    .filter((r: any) => r.races?.distance_type === '70.3')
+    .sort((a: any, b: any) => Number(a.time_in_seconds) - Number(b.time_in_seconds))[0];
 
   return (
     <>
@@ -143,27 +156,33 @@ export default async function AthleteProfilePage({ params }: { params: Promise<{
             </thead>
             <tbody>
               {results.length === 0 ? (
-                <tr><td colSpan={8} className="text-center text-gray-400 py-10 italic">Chưa có dữ liệu thi đấu.</td></tr>
+                <tr><td colSpan={9} className="text-center text-gray-400 py-10 italic">Chưa có dữ liệu thi đấu.</td></tr>
               ) : (
-                results.map((res: any, i: number) => (
-                  <tr key={res.id || i}>
-                    <td>
-                      <Link href={`/race/${res.race_id}`} className="text-[#ED1B2D] hover:underline font-medium text-sm transition-colors">{res.races?.race_name}</Link>
-                      <div className="text-xs text-gray-400 mt-0.5 flex items-center gap-1"><Calendar size={11} /> {res.races?.race_year}</div>
-                    </td>
-                    <td>
-                      <span className={`text-xs font-bold px-2 py-1 uppercase ${
-                        res.races?.distance_type === '140.6' ? 'bg-[#ED1B2D] text-white' : 'bg-[#1a1a1a] text-white'
-                      }`} style={{ fontFamily: 'var(--font-heading)' }}>
-                        {res.races?.distance_type}
-                      </span>
-                    </td>
-                    <td className="text-center font-mono text-gray-600 text-sm">{res.swim_time || '-'}</td>
-                    <td className="text-center font-mono text-gray-600 text-sm">{res.bike_time || '-'}</td>
-                    <td className="text-center font-mono text-gray-600 text-sm">{res.run_time || '-'}</td>
-                    <td className="font-mono text-gray-400 text-sm">{res.t1_time || '-'}</td>
-                    <td className="font-mono text-gray-400 text-sm">{res.t2_time || '-'}</td>
-                    <td className="text-right font-black text-lg" style={{ fontFamily: 'var(--font-heading)' }}>{res.time_converted}</td>
+                results.map((res: any, i: number) => {
+                  const isFinisher = res.status === 'FINISHER' && res.time_in_seconds > 0;
+                  return (
+                    <tr key={res.id || i}>
+                      <td>
+                        <Link href={`/race/${res.race_id}`} className="text-[#ED1B2D] hover:underline font-medium text-sm transition-colors">{res.races?.race_name}</Link>
+                        <div className="text-xs text-gray-400 mt-0.5 flex items-center gap-1"><Calendar size={11} /> {res.races?.race_year}</div>
+                      </td>
+                      <td>
+                        <span className={`text-xs font-bold px-2 py-1 uppercase ${
+                          res.races?.distance_type === '140.6' ? 'bg-[#ED1B2D] text-white' : 'bg-[#1a1a1a] text-white'
+                        }`} style={{ fontFamily: 'var(--font-heading)' }}>
+                          {res.races?.distance_type}
+                        </span>
+                      </td>
+                      <td className="text-center font-mono text-gray-600 text-sm">{res.swim_time && res.swim_time !== '00:00:00' ? res.swim_time : '-'}</td>
+                      <td className="text-center font-mono text-gray-600 text-sm">{res.bike_time && res.bike_time !== '00:00:00' ? res.bike_time : '-'}</td>
+                      <td className="text-center font-mono text-gray-600 text-sm">{res.run_time && res.run_time !== '00:00:00' ? res.run_time : '-'}</td>
+                      <td className="font-mono text-gray-400 text-sm">{res.t1_time && res.t1_time !== '00:00:00' ? res.t1_time : '-'}</td>
+                      <td className="font-mono text-gray-400 text-sm">{res.t2_time && res.t2_time !== '00:00:00' ? res.t2_time : '-'}</td>
+                      <td className="text-right font-black text-lg" style={{ fontFamily: 'var(--font-heading)' }}>
+                        {isFinisher ? res.time_converted : (
+                          <span className="text-gray-400 text-sm font-bold">{res.status || 'DNF'}</span>
+                        )}
+                      </td>
                     <td className="text-center">
                       <Link href={`/certificate/${res.id}`} title="Xem chứng nhận"
                         className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#1a1a1a] text-[#ED1B2D] hover:bg-[#ED1B2D] hover:text-white transition-all group">
@@ -171,8 +190,9 @@ export default async function AthleteProfilePage({ params }: { params: Promise<{
                       </Link>
                     </td>
                   </tr>
-                ))
-              )}
+                );
+              })
+            )}
             </tbody>
           </table>
         </div>

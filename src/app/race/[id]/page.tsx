@@ -19,23 +19,19 @@ async function getRaceResults(raceId: string, page: number, q?: string) {
       .from('results')
       .select('*, athletes!inner(id, full_name, gender, country_code)', { count: 'exact' })
       .eq('race_id', raceId)
-      .not('time_in_seconds', 'is', null)
-      .gt('time_in_seconds', 0)
       .ilike('athletes.full_name', `%${q}%`);
   } else {
     query = supabase
       .from('results')
       .select('*, athletes(id, full_name, gender, country_code)', { count: 'exact' })
-      .eq('race_id', raceId)
-      .not('time_in_seconds', 'is', null)
-      .gt('time_in_seconds', 0);
+      .eq('race_id', raceId);
   }
 
-  const { data, count } = await query.order('time_in_seconds', { ascending: true }).range(from, to);
+  const { data, count } = await query.order('time_in_seconds', { ascending: true, nullsFirst: false }).range(from, to);
   
-  // Get total stats
-  const { count: totalMale } = await supabase.from('results').select('id, athletes!inner(gender)', { count: 'exact', head: true }).eq('race_id', raceId).eq('athletes.gender', 'M').not('time_in_seconds', 'is', null).gt('time_in_seconds', 0);
-  const { count: totalFemale } = await supabase.from('results').select('id, athletes!inner(gender)', { count: 'exact', head: true }).eq('race_id', raceId).eq('athletes.gender', 'F').not('time_in_seconds', 'is', null).gt('time_in_seconds', 0);
+  // Get total stats (Lấy tổng số người tham gia, không lọc thời gian)
+  const { count: totalMale } = await supabase.from('results').select('id, athletes!inner(gender)', { count: 'exact', head: true }).eq('race_id', raceId).eq('athletes.gender', 'M');
+  const { count: totalFemale } = await supabase.from('results').select('id, athletes!inner(gender)', { count: 'exact', head: true }).eq('race_id', raceId).eq('athletes.gender', 'F');
 
   return { 
     race, 
@@ -194,11 +190,15 @@ export default async function RacePage({ params, searchParams }: { params: Promi
                       <td className="text-center font-mono text-gray-600 text-sm">{res.run_time || '-'}</td>
                       <td className="font-mono text-gray-400 text-sm">{res.t1_time || '-'}</td>
                       <td className="font-mono text-gray-400 text-sm">{res.t2_time || '-'}</td>
-                      <td className="text-right font-black text-lg text-[#1a1a1a]" style={{ fontFamily: 'var(--font-heading)' }}>{res.time_converted}</td>
-                    </tr>
-                  );
-                })
-              )}
+                    <td className="text-right font-black text-lg text-[#1a1a1a]" style={{ fontFamily: 'var(--font-heading)' }}>
+                      {res.time_in_seconds > 0 ? res.time_converted : (
+                        <span className="text-gray-400 text-sm font-bold">{res.status || 'DNF'}</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })
+            )}
             </tbody>
           </table>
         </div>

@@ -19,7 +19,18 @@ async function getResultDetails(resultId: string) {
     .single();
 
   if (error || !data) return null;
-  return data;
+
+  // Tính Hạng Việt Nam (Vietnam Rank)
+  const { count } = await supabase
+    .from('results')
+    .select('*', { count: 'exact', head: true })
+    .eq('race_id', data.race_id)
+    .lt('time_in_seconds', data.time_in_seconds);
+
+  return {
+    ...data,
+    vietnam_rank: (count || 0) + 1
+  };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {

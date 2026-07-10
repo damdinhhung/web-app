@@ -115,6 +115,12 @@ export default function CertificateDownloader({ athlete, race, result }: { athle
                   <p className="text-lg font-bold text-white">{result.age_group}</p>
                 </div>
               )}
+              {result.vietnam_rank && (
+                <div className="text-center">
+                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">Hạng Việt Nam</p>
+                  <p className="text-lg font-bold text-white">#{result.vietnam_rank}</p>
+                </div>
+              )}
             </div>
           </div>
 
