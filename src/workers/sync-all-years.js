@@ -22,7 +22,10 @@ function log(msg) {
   fs.appendFileSync(LOG_FILE, line + '\n');
 }
 
-function classifyDistance(raceName) {
+function classifyDistance(raceName, res) {
+  // Nếu API báo không có quãng đường bơi/đạp (chỉ chạy) thì đây không phải triathlon
+  // (vd: City2Surf từng bị gán nhầm '140.6' vì tên không khớp từ khóa loại trừ nào bên dưới)
+  if (res && !res.wtc_swimdistancecompleted && !res.wtc_bikedistancecompleted) return 'other';
   if (raceName.toLowerCase().includes('marathon') || raceName.toLowerCase().includes('runs') || raceName.includes('5150') || raceName.toLowerCase().includes('sprint')) return 'other';
   if (raceName.includes('70.3')) return '70.3';
   return '140.6';
@@ -132,7 +135,7 @@ async function syncDetailedResultsForYear(year) {
           if (existingRace) {
             raceId = existingRace.id;
           } else {
-            const distanceType = classifyDistance(raceName);
+            const distanceType = classifyDistance(raceName, res);
             const { data: newRace } = await supabase.from('races').insert({
               race_name: raceName,
               race_year: year,
@@ -160,6 +163,7 @@ async function syncDetailedResultsForYear(year) {
             source_rank_id: sourceId,
             time_converted: res.wtc_finishtimeformatted,
             time_in_seconds: res.wtc_finishtime,
+            status: res.wtc_dnf ? 'DNF' : (res.wtc_dns ? 'DNS' : (res.wtc_dq ? 'DQ' : 'FINISHER')),
             points: res.wtc_points,
             age_group: res['_wtc_agegroupid_value_formatted'],
             age_group_rank: res.wtc_finishrankgroup,

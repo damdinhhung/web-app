@@ -27,7 +27,9 @@ async function getRaceResults(raceId: string, page: number, q?: string) {
       .eq('race_id', raceId);
   }
 
-  const { data, count } = await query.order('time_in_seconds', { ascending: true, nullsFirst: false }).range(from, to);
+  // Chỉ xếp hạng các kết quả có thời gian hoàn thành thật (time_in_seconds > 0).
+  // Bản ghi DNF/DNS đôi khi có time_in_seconds = 0, nếu không lọc sẽ bị coi là "nhanh nhất" khi sort ascending.
+  const { data, count } = await query.gt('time_in_seconds', 0).order('time_in_seconds', { ascending: true, nullsFirst: false }).range(from, to);
   
   // Get total stats (Lấy tổng số người tham gia, không lọc thời gian)
   const { count: totalMale } = await supabase.from('results').select('id, athletes!inner(gender)', { count: 'exact', head: true }).eq('race_id', raceId).eq('athletes.gender', 'M');

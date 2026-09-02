@@ -15,20 +15,28 @@ export default function CertificateDownloader({ athlete, race, result }: { athle
         // Add a small delay to ensure fonts/images are fully loaded (if any)
         await new Promise(resolve => setTimeout(resolve, 100));
         
-        const dataUrl = await toPng(certificateRef.current, { 
-          cacheBust: true, 
+        const dataUrl = await toPng(certificateRef.current, {
+          cacheBust: true,
           pixelRatio: 2, // High quality
           style: {
             transform: 'scale(1)',
             transformOrigin: 'top left'
           }
         });
-        
+
+        // Safari không kích hoạt tải file đáng tin cậy với data: URI dài (ảnh pixelRatio 2 khá nặng).
+        // Chuyển sang blob: URL để tải được trên mọi trình duyệt, kể cả Safari/WebKit.
+        const blob = await (await fetch(dataUrl)).blob();
+        const blobUrl = URL.createObjectURL(blob);
+
         const link = document.createElement('a');
         const safeName = athlete.full_name.replace(/[^a-z0-9]/gi, '_').toLowerCase();
         link.download = `BestTriathlon_${safeName}_${race.race_year}.png`;
-        link.href = dataUrl;
+        link.href = blobUrl;
+        document.body.appendChild(link);
         link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(blobUrl);
       } catch (err: any) {
         console.error('Failed to download image', err);
         alert('Có lỗi xảy ra khi tải ảnh: ' + (err.message || err.toString()));
